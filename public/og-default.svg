@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#173f2a"/>
+  <path d="M0 480c250-140 435-145 617-40 175 102 361 70 583-76v266H0Z" fill="#2e6041"/>
+  <path d="M0 540c276-70 488-60 682 18 166 67 339 55 518-28v100H0Z" fill="#d5dfbc" opacity=".3"/>
+  <path d="M997 82c-147 4-246 78-246 193 0 63 46 109 109 109 111 0 158-132 137-302Z" fill="#d5dfbc" opacity=".22"/>
+  <path d="M737 426c38-111 110-194 216-248" fill="none" stroke="#f4f0e7" stroke-width="16" stroke-linecap="round"/>
+  <text x="84" y="232" fill="#f4f0e7" font-family="Georgia,serif" font-size="94">Grünform</text>
+  <text x="89" y="296" fill="#d5dfbc" font-family="Arial,sans-serif" font-size="29" letter-spacing="5">GARTEN- &amp; LANDSCHAFTSBAU</text>
+  <text x="89" y="380" fill="#f4f0e7" font-family="Arial,sans-serif" font-size="32">Aichtal · Filderregion · Stuttgart</text>
+</svg>

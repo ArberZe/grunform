@@ -1,0 +1,77 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Icon from '@/components/Icon.astro';
+import { isSiteLive, site } from '@/data/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, image = '/og-default.svg', noindex = false, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.domain).toString();
+const shouldNoindex = noindex || !isSiteLive;
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.domain}/#organization`,
+  name: site.businessName,
+  url: site.domain,
+  logo: `${site.domain}/favicon.svg`,
+  image: `${site.domain}${image}`,
+  description: 'Garten- und Landschaftsbau für Aichtal, die Filderregion und Stuttgart.',
+  telephone: site.phoneE164,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: site.postalCode,
+    addressLocality: site.city,
+    addressRegion: 'Baden-Württemberg',
+    addressCountry: 'DE',
+  },
+  areaServed: site.serviceAreas.map((name) => ({ '@type': 'City', name })),
+  sameAs: [site.googleMapsUrl, ...site.socialLinks],
+};
+const schemas = [organizationSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f2a" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={shouldNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Grünform" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.domain).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    {schemas.map((entry) => <script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <a class="mobile-whatsapp" href={site.whatsappUrl} target="_blank" rel="noreferrer" aria-label="Projekt per WhatsApp anfragen">
+      <Icon name="whatsapp" size={21} /> <span>WhatsApp</span>
+    </a>
+  </body>
+</html>

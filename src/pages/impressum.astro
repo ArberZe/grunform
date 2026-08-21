@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Impressum | Grünform" description="Anbieterkennzeichnung von Grünform Garten- und Landschaftsbau." noindex={true}>
+  <Breadcrumbs items={[{ label: 'Impressum' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Rechtliche Angaben</p><h1>Impressum</h1></div></section>
+  <article class="narrow legal-content">
+    {!site.legal.ready && <div class="legal-placeholder"><strong>Entwurf – nicht zur Veröffentlichung freigegeben</strong><br />Der vollständige Anbietername, die ladungsfähige Anschrift und gegebenenfalls Rechtsform beziehungsweise Registerangaben müssen vor dem öffentlichen Launch ergänzt und geprüft werden.</div>}
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p><strong>{site.legal.providerName || '[Vollständiger Anbietername]'}</strong><br />{site.legal.legalForm && <>{site.legal.legalForm}<br /></>}{site.legal.streetAddress || '[Straße und Hausnummer]'}<br />{site.postalCode} {site.city}<br />Deutschland</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    {site.legal.register && <><h2>Registereintrag</h2><p>{site.legal.register}</p></>}
+    {site.legal.vatId && <><h2>Umsatzsteuer-ID</h2><p>{site.legal.vatId}</p></>}
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Die hierfür erforderliche Erklärung ist vor Veröffentlichung entsprechend der tatsächlichen Situation des Unternehmens zu ergänzen.</p>
+    <p><small>Dieser Platzhalter ist keine Rechtsberatung. Die endgültigen Angaben sollten vor Veröffentlichung fachlich geprüft werden.</small></p>
+  </article>
+</BaseLayout>

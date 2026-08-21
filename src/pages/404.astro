@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+---
+
+<BaseLayout title="Seite nicht gefunden | Grünform" description="Die angeforderte Seite wurde nicht gefunden." noindex={true}>
+  <section class="not-found section">
+    <div class="container">
+      <strong>404</strong>
+      <p class="eyebrow" style="margin-top:30px">Seite nicht gefunden</p>
+      <h1>Hier wächst gerade nichts.</h1>
+      <p class="lead">Die gesuchte Seite wurde verschoben oder existiert nicht.</p>
+      <a class="button" href="/">Zur Startseite <Icon name="arrow" size={19} /></a>
+    </div>
+  </section>
+</BaseLayout>

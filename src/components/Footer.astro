@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { services } from '@/data/services';
+import { site } from '@/data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-intro">
+      <a class="brand brand-footer" href="/" aria-label="Grünform Startseite">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M38.5 6.5C22 7 11 15.3 11 28.2c0 7.1 5.2 12.3 12.3 12.3C35.7 40.5 41 25.7 38.5 6.5Z" fill="currentColor" opacity=".18"/>
+          <path d="M9 42c4.2-12.8 12.6-22.3 25.2-28.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Grünform</span>
+        <span class="brand-sub">Garten- & Landschaftsbau</span>
+      </a>
+      <p>Gärten mit Form. Handwerk mit Haltung.</p>
+      <div class="footer-contact">
+        <a href={`tel:${site.phoneE164}`}><Icon name="phone" size={18} /> {site.phoneDisplay}</a>
+        <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a>
+        <span><Icon name="pin" size={18} /> {site.postalCode} {site.city}</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Leistungen</h2>
+      <ul class="footer-links">
+        {services.slice(0, 5).map((service) => <li><a href={`/leistungen/${service.slug}/`}>{service.shortTitle}</a></li>)}
+        <li><a href="/leistungen/">Alle Leistungen</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Grünform</h2>
+      <ul class="footer-links">
+        <li><a href="/projekte/">Projekte</a></li>
+        <li><a href="/ueber-uns/">Über uns</a></li>
+        <li><a href="/einsatzgebiet/">Einsatzgebiet</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} Grünform</p>
+    <p>Garten- und Landschaftsbau in Aichtal & Region Stuttgart</p>
+  </div>
+</footer>

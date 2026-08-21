@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { services } from '@/data/services';
+---
+
+<BaseLayout title="Leistungen | Gartenbau in Aichtal | Grünform" description="Gartenbau, Pflasterarbeiten, Terrassenbau, Zaunbau, Rollrasen, Erdarbeiten und Gartenpflege in Aichtal und der Region Stuttgart.">
+  <Breadcrumbs items={[{ label: 'Leistungen' }]} />
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Unsere Leistungen</p>
+      <h1>Garten- und Landschaftsbau aus einer Hand.</h1>
+      <p class="lead">Von der Umgestaltung bis zur laufenden Pflege: Wir verbinden einzelne Arbeiten zu einer funktionierenden Außenfläche.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="service-grid">
+        {services.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><ContactCta title="Welche Arbeit steht bei Ihnen an?" text="Beschreiben Sie Ihr Vorhaben kurz per WhatsApp. Wir klären gemeinsam, welche Leistungen sinnvoll zusammenpassen." /></div></section>
+</BaseLayout>

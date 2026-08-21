@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { services, type Service } from '@/data/services';
+import { site } from '@/data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.summary,
+  url: new URL(`/leistungen/${service.slug}/`, site.domain).toString(),
+  provider: { '@id': `${site.domain}/#organization` },
+  areaServed: site.serviceAreas.map((name) => ({ '@type': 'City', name })),
+};
+---
+
+<BaseLayout title={service.seoTitle} description={service.seoDescription} schema={serviceSchema}>
+  <Breadcrumbs items={[{ label: 'Leistungen', href: '/leistungen/' }, { label: service.shortTitle }]} />
+  <section class="page-hero">
+    <div class="container service-hero-grid">
+      <div class="page-hero-inner">
+        <p class="eyebrow">{service.eyebrow}</p>
+        <h1>{service.title} in Aichtal & Region Stuttgart</h1>
+        <p class="lead">{service.intro}</p>
+        <div class="page-hero-actions">
+          <a class="button button-whatsapp" href={site.whatsappUrl} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} /> Projekt anfragen</a>
+          <a class="button button-outline" href={`tel:${site.phoneE164}`}><Icon name="phone" size={19} /> Jetzt anrufen</a>
+        </div>
+      </div>
+      <div class="service-hero-visual" role="img" aria-label={service.imageAlt}>
+        <div class="service-hero-symbol"><Icon name={service.visual === 'care' || service.visual === 'garden' || service.visual === 'lawn' ? 'leaf' : service.visual === 'earth' ? 'pin' : 'check'} size={52} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        <h2>Eine Lösung, die zu Ihrem Grundstück passt.</h2>
+        {service.body.map((paragraph) => <p>{paragraph}</p>)}
+
+        <div class="benefit-grid">
+          {service.benefits.map((benefit) => <div class="benefit"><Icon name="check" size={24} /><strong>{benefit}</strong></div>)}
+        </div>
+
+        <h2>So läuft Ihr Projekt ab</h2>
+        <div class="detail-process">
+          {service.process.map((step, index) => <div class="detail-step"><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{step}</strong><p>{index === 0 ? 'Wir schaffen eine klare gemeinsame Grundlage.' : index === service.process.length - 1 ? 'Das Ergebnis wird gemeinsam geprüft und sauber übergeben.' : 'Details und nächste Schritte bleiben für Sie nachvollziehbar.'}</p></div></div>)}
+        </div>
+
+        <h2>Häufige Fragen</h2>
+        <div class="faq-list">
+          {service.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+        </div>
+      </article>
+
+      <aside class="sidebar-card" aria-label="Projekt anfragen">
+        <p class="kicker">Direkter Kontakt</p>
+        <h2>Sie planen {service.shortTitle}?</h2>
+        <p>Schicken Sie uns den Einsatzort und eine kurze Beschreibung. Fotos helfen bei der ersten Einschätzung.</p>
+        <a class="button button-whatsapp" href={site.whatsappUrl} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={19} /> WhatsApp öffnen</a>
+        <div class="sidebar-contact">
+          <a href={`tel:${site.phoneE164}`}><Icon name="phone" size={17} /> {site.phoneDisplay}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={17} /> {site.email}</a>
+          <a href="/einsatzgebiet/"><Icon name="pin" size={17} /> Einsatzgebiet ansehen</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><ContactCta title={`Jetzt ${service.shortTitle} anfragen.`} /></div></section>
+</BaseLayout>

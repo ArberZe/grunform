@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Datenschutz | Grünform" description="Datenschutzhinweise der Grünform Website." noindex={true}>
+  <Breadcrumbs items={[{ label: 'Datenschutz' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Ihre Daten</p><h1>Datenschutzerklärung</h1></div></section>
+  <article class="narrow legal-content">
+    {!site.legal.ready && <div class="legal-placeholder"><strong>Entwurf – vor Veröffentlichung prüfen</strong><br />Der rechtlich Verantwortliche und die vollständige Anschrift fehlen noch. Die Erklärung muss außerdem mit dem final gewählten Hosting-Vertrag abgeglichen werden.</div>}
+    <h2>1. Verantwortlicher</h2>
+    <p>{site.legal.providerName || '[Vollständiger Anbietername]'}<br />{site.legal.streetAddress || '[Straße und Hausnummer]'}<br />{site.postalCode} {site.city}<br />E-Mail: {site.email}<br />Telefon: {site.phoneDisplay}</p>
+    <h2>2. Bereitstellung der Website</h2>
+    <p>Beim Aufruf dieser Website verarbeitet der Hostinganbieter technisch erforderliche Verbindungsdaten, insbesondere IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Datei, übertragene Datenmenge, Browsertyp und Betriebssystem. Diese Verarbeitung dient der sicheren und stabilen Bereitstellung der Website.</p>
+    <h2>3. Cookies und Analyse</h2>
+    <p>Diese Website setzt im vorgesehenen Grundbetrieb keine nicht erforderlichen Cookies, keine Werbetracker und keine eingebetteten Karten ein. Externe Inhalte werden nur über bewusst angeklickte Links geöffnet.</p>
+    <h2>4. Kontaktaufnahme</h2>
+    <p>Wenn Sie Grünform per Telefon, E-Mail oder WhatsApp kontaktieren, werden die von Ihnen übermittelten Angaben zur Bearbeitung Ihrer Anfrage verarbeitet. Für WhatsApp gelten zusätzlich die Datenschutzbestimmungen des jeweiligen Anbieters; die Verbindung wird erst nach Ihrem Klick aufgebaut.</p>
+    <h2>5. Speicherdauer und Rechte</h2>
+    <p>Personenbezogene Daten werden nur so lange gespeichert, wie es für die Bearbeitung der Anfrage oder gesetzliche Pflichten erforderlich ist. Betroffene Personen haben im Rahmen der gesetzlichen Voraussetzungen insbesondere Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Beschwerde bei einer Aufsichtsbehörde.</p>
+    <p><small>Dieser vorbereitete Text ist keine Rechtsberatung und muss vor Veröffentlichung anhand des finalen Hostings und der tatsächlichen Geschäftsprozesse geprüft werden.</small></p>
+  </article>
+</BaseLayout>

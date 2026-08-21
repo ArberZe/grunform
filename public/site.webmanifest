@@ -1,0 +1,18 @@
+{
+  "name": "Grünform Garten- und Landschaftsbau",
+  "short_name": "Grünform",
+  "description": "Garten- und Landschaftsbau in Aichtal und der Region Stuttgart",
+  "lang": "de",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#173f2a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Über Grünform | Gartenbau aus Aichtal" description="Grünform steht für persönlichen Garten- und Landschaftsbau, saubere Ausführung und acht Jahre praktische Erfahrung im Raum Aichtal und Stuttgart.">
+  <Breadcrumbs items={[{ label: 'Über uns' }]} />
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Über Grünform</p>
+      <h1>Gute Arbeit beginnt mit genauem Zuhören.</h1>
+      <p class="lead">Seit acht Jahren gestalten und pflegen wir Außenflächen mit einem klaren Anspruch: Lösungen sollen verständlich geplant, sorgfältig gebaut und im Alltag dauerhaft gut nutzbar sein.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-split">
+      <div class="about-visual"><div class="about-quote">Persönlicher Kontakt statt langer Wege.<small>Direkt von der Anfrage bis zur Übergabe</small></div></div>
+      <div class="about-copy">
+        <p class="eyebrow">Unsere Arbeitsweise</p>
+        <h2>Ein Ansprechpartner. Ein klarer Ablauf.</h2>
+        <p>Wir sehen uns Ihr Vorhaben vor Ort an, sprechen offen über Möglichkeiten und stimmen den Arbeitsumfang verständlich mit Ihnen ab. Während der Ausführung achten wir auf saubere Übergänge, geordnete Abläufe und eine ordentliche Baustelle.</p>
+        <p>Ob vollständige Gartenumgestaltung oder ein klar umrissener Teilbereich: Entscheidend ist, dass die Lösung zu Ihrem Grundstück, Ihrer Nutzung und Ihrem Pflegeaufwand passt.</p>
+        <a class="button button-outline" href="/kontakt/">Grünform kennenlernen <Icon name="arrow" size={19} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-forest">
+    <div class="container stat-grid">
+      <div class="stat"><strong>{site.yearsExperience}</strong><span>Jahre Erfahrung</span></div>
+      <div class="stat"><strong>1</strong><span>Direkter Ansprechpartner</span></div>
+      <div class="stat"><strong>8</strong><span>Regionale Einsatzorte</span></div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header"><p class="eyebrow">Was uns wichtig ist</p><h2>Handwerk, auf das Sie sich verlassen können.</h2></div>
+      <div class="value-grid">
+        <article class="value-card"><div class="service-icon"><Icon name="check" size={24} /></div><h3>Verständlich</h3><p>Wir sprechen klar über Umfang, Ablauf und die nächsten Schritte Ihres Projekts.</p></article>
+        <article class="value-card"><div class="service-icon"><Icon name="leaf" size={24} /></div><h3>Passend</h3><p>Wir entwickeln keine Lösung von der Stange, sondern beziehen Grundstück und Nutzung ein.</p></article>
+        <article class="value-card"><div class="service-icon"><Icon name="pin" size={24} /></div><h3>Ordentlich</h3><p>Saubere Details und eine geordnete Baustelle gehören für uns zum Ergebnis.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><ContactCta /></div></section>
+</BaseLayout>

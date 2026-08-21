@@ -1,0 +1,30 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+const list = [
+  { label: 'Start', href: '/' },
+  ...items,
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: list.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, Astro.site).toString() } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs container" aria-label="Brotkrümelnavigation">
+  <ol>
+    {list.map((item, index) => (
+      <li>
+        {item.href && index < list.length - 1 ? <a href={item.href}>{item.label}</a> : <span aria-current={index === list.length - 1 ? 'page' : undefined}>{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

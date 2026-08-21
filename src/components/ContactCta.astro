@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  compact?: boolean;
+}
+const {
+  title = 'Ihr Gartenprojekt beginnt mit einem Gespräch.',
+  text = 'Schicken Sie uns kurz Ihr Vorhaben und den Einsatzort. Wir melden uns persönlich bei Ihnen.',
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={['contact-cta', { compact }]} aria-labelledby="contact-cta-title">
+  <div class="contact-cta-pattern" aria-hidden="true"></div>
+  <div class="contact-cta-content">
+    <p class="eyebrow">Unverbindlich anfragen</p>
+    <h2 id="contact-cta-title">{title}</h2>
+    <p>{text}</p>
+  </div>
+  <div class="contact-cta-actions">
+    <a class="button button-light" href={site.whatsappUrl} target="_blank" rel="noreferrer">
+      <Icon name="whatsapp" size={20} /> Per WhatsApp anfragen
+    </a>
+    <a class="contact-call" href={`tel:${site.phoneE164}`}><Icon name="phone" size={19} /> {site.phoneDisplay}</a>
+  </div>
+</section>

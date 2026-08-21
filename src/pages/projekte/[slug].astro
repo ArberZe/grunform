@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProjectVisual from '@/components/ProjectVisual.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { projects, type Project } from '@/data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.seoTitle} description={project.seoDescription}>
+  <Breadcrumbs items={[{ label: 'Projekte', href: '/projekte/' }, { label: project.title }]} />
+  <section class="page-hero project-detail-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow">{project.locality}</p>
+      <h1>{project.title}</h1>
+      <p class="lead">{project.summary}</p>
+    </div>
+    <div class="container"><ProjectVisual variant={project.coverVisual} label={project.title} /></div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      <div class="project-facts">
+        <div class="project-fact"><span>Region</span><strong>{project.locality}</strong></div>
+        <div class="project-fact"><span>Leistungen</span><strong>{project.services.join(', ')}</strong></div>
+        <div class="project-fact"><span>Ausführung</span><strong>Grünform Gartenbau</strong></div>
+      </div>
+      {project.isPlaceholder && <div class="placeholder-callout"><span aria-hidden="true">◎</span><span>Dieses Projekt dient derzeit als gestaltetes Inhaltsmuster. Vor Veröffentlichung werden Text und Illustration mit einem echten Grünform-Projekt und authentischen Fotos ersetzt.</span></div>}
+      <article class="prose">
+        <p class="eyebrow">Die Aufgabe</p>
+        <h2>Ausgangslage und Ziel</h2>
+        <p>{project.challenge}</p>
+        <p class="eyebrow" style="margin-top:56px">Die Lösung</p>
+        <h2>Ein klarer Außenraum</h2>
+        <p>{project.result}</p>
+        <h2>Sie planen etwas Ähnliches?</h2>
+        <p>Jedes Grundstück ist anders. Senden Sie uns ein paar Fotos, den Einsatzort und eine kurze Beschreibung – wir besprechen, welcher Weg für Ihre Fläche sinnvoll ist.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section-tight"><div class="container"><ContactCta title="Lassen Sie uns Ihre Fläche ansehen." /></div></section>
+</BaseLayout>

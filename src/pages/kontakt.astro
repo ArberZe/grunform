@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Kontakt & WhatsApp | Grünform Gartenbau Aichtal" description="Kontaktieren Sie Grünform Gartenbau in Aichtal per WhatsApp, Telefon oder E-Mail für Gartenbauprojekte in der Region Stuttgart.">
+  <Breadcrumbs items={[{ label: 'Kontakt' }]} />
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow">Direkt erreichbar</p>
+      <h1>Erzählen Sie uns von Ihrem Projekt.</h1>
+      <p class="lead">Am schnellsten geht es per WhatsApp: Senden Sie den Einsatzort, eine kurze Beschreibung und – wenn möglich – ein paar Fotos der Fläche.</p>
+      <div class="page-hero-actions">
+        <a class="button button-whatsapp" href={site.whatsappUrl} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} /> WhatsApp öffnen</a>
+        <a class="button button-outline" href={`tel:${site.phoneE164}`}><Icon name="phone" size={19} /> {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div>
+        <p class="eyebrow">Kontaktmöglichkeiten</p>
+        <h2>So erreichen Sie Grünform.</h2>
+        <div class="contact-methods">
+          <div class="contact-method"><div class="contact-method-icon"><Icon name="whatsapp" size={24} /></div><div><strong>WhatsApp</strong><a href={site.whatsappUrl} target="_blank" rel="noreferrer">Projekt mit Fotos anfragen</a></div></div>
+          <div class="contact-method"><div class="contact-method-icon"><Icon name="phone" size={23} /></div><div><strong>Telefon</strong><a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></div></div>
+          <div class="contact-method"><div class="contact-method-icon"><Icon name="mail" size={23} /></div><div><strong>E-Mail</strong><a href={`mailto:${site.email}`}>{site.email}</a></div></div>
+          <div class="contact-method"><div class="contact-method-icon"><Icon name="pin" size={23} /></div><div><strong>Standort</strong><span>{site.postalCode} {site.city} · Service vor Ort</span></div></div>
+          <div class="contact-method"><div class="contact-method-icon"><Icon name="external" size={22} /></div><div><strong>Google Unternehmensprofil</strong><a href={site.googleMapsUrl} target="_blank" rel="noreferrer">Grünform auf Google Maps ansehen</a></div></div>
+        </div>
+      </div>
+      <aside class="contact-note">
+        <p class="eyebrow">Für eine schnelle Einschätzung</p>
+        <h2>Diese Angaben helfen uns.</h2>
+        <ul class="check-list">
+          <li><span class="check-icon"><Icon name="check" size={15} /></span> Ort des Projekts</li>
+          <li><span class="check-icon"><Icon name="check" size={15} /></span> Gewünschte Arbeiten</li>
+          <li><span class="check-icon"><Icon name="check" size={15} /></span> Ungefähre Größe der Fläche</li>
+          <li><span class="check-icon"><Icon name="check" size={15} /></span> Zwei bis vier aktuelle Fotos</li>
+          <li><span class="check-icon"><Icon name="check" size={15} /></span> Gewünschter Zeitraum</li>
+        </ul>
+        <p>Ihre Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt. Eine Anfrage ist unverbindlich.</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
