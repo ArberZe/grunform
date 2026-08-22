@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import Photo from '@/components/Photo.astro';
+import { site } from '@/data/site';
+import { media } from '@/data/media';
+---
+
+<BaseLayout locale="en" alternatePath="/ueber-uns/" title="About Grünform | Landscaping from Aichtal" description="Grünform provides personal garden and landscaping services, careful workmanship and eight years of practical experience around Aichtal and Stuttgart.">
+  <Breadcrumbs locale="en" items={[{ label: 'About' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">About Grünform</p><h1>Good work starts by listening carefully.</h1><p class="lead">For eight years, we have designed, built and cared for outdoor spaces with one clear standard: solutions should be planned clearly, built carefully and remain practical in everyday life.</p></div></section>
+  <section class="section">
+    <div class="container about-split">
+      <div class="about-visual">
+        <Photo src={media.earthworks.src} alt={media.earthworks.altEn} width={media.earthworks.width} height={media.earthworks.height} className="about-visual-photo" sizes="(max-width: 820px) 100vw, 40vw" />
+        <div class="about-quote">Personal contact, without the runaround.<small>Direct from enquiry to handover</small></div>
+      </div>
+      <div class="about-copy"><p class="eyebrow">How we work</p><h2>One contact. One clear process.</h2><p>We visit your property, discuss the possibilities openly and agree a clear scope of work. During construction, we pay attention to clean transitions, an orderly workflow and a tidy site.</p><p>Whether you need a complete garden redesign or a clearly defined individual area, the solution must suit your property, its use and the level of maintenance you want.</p><a class="button button-outline" href="/en/contact/">Get to know Grünform <Icon name="arrow" size={19} /></a></div>
+    </div>
+  </section>
+  <section class="section section-forest"><div class="container stat-grid"><div class="stat"><strong>{site.yearsExperience}</strong><span>Years of experience</span></div><div class="stat"><strong>1</strong><span>Direct contact</span></div><div class="stat"><strong>8</strong><span>Regional service locations</span></div></div></section>
+  <section class="section section-cream"><div class="container"><div class="section-header"><p class="eyebrow">What matters to us</p><h2>Workmanship you can rely on.</h2></div><div class="value-grid"><article class="value-card"><div class="service-icon"><Icon name="check" size={24} /></div><h3>Clear</h3><p>We communicate the scope, process and next steps in plain language.</p></article><article class="value-card"><div class="service-icon"><Icon name="leaf" size={24} /></div><h3>Appropriate</h3><p>We develop a solution around your property and how you use it.</p></article><article class="value-card"><div class="service-icon"><Icon name="pin" size={24} /></div><h3>Orderly</h3><p>Clean details and a well-managed site are part of the result.</p></article></div></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" /></div></section>
+</BaseLayout>

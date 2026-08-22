@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { servicesEn } from '@/data/services.en';
+---
+<BaseLayout locale="en" alternatePath="/leistungen/" title="Garden & Landscaping Services in Aichtal | Grünform" description="Garden design, paving, patios, fencing, turf, earthworks and garden care in Aichtal and the Stuttgart region.">
+  <Breadcrumbs locale="en" items={[{ label: 'Services' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Our services</p><h1>Complete garden and landscaping services.</h1><p class="lead">From redesign and construction to ongoing care, we connect individual trades into one functional outdoor space.</p></div></section>
+  <section class="section"><div class="container"><div class="service-grid">{servicesEn.map((service, index) => <ServiceCard service={service} index={index} locale="en" />)}</div></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" title="What would you like to change?" text="Describe your project briefly on WhatsApp. Together, we can identify which services belong in the scope." /></div></section>
+</BaseLayout>
+

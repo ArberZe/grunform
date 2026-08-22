@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Photo from '@/components/Photo.astro';
+import PhotoGallery from '@/components/PhotoGallery.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { projectsEn } from '@/data/projects.en';
+import type { Project } from '@/data/projects';
+import { projectSlugMap, reverseSlugMap } from '@/data/i18n';
+export function getStaticPaths() { return projectsEn.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
+interface Props { project: Project }
+const { project } = Astro.props;
+const germanSlug = reverseSlugMap(projectSlugMap, project.slug);
+---
+<BaseLayout locale="en" alternatePath={`/projekte/${germanSlug}/`} title={project.seoTitle} description={project.seoDescription}>
+  <Breadcrumbs locale="en" items={[{ label: 'Projects', href: '/en/projects/' }, { label: project.title }]} />
+  <section class="page-hero project-detail-hero"><div class="container page-hero-inner"><p class="eyebrow">{project.locality}</p><h1>{project.title}</h1><p class="lead">{project.summary}</p></div><div class="container"><Photo src={project.coverImage.src} alt={project.coverImage.altEn} width={project.coverImage.width} height={project.coverImage.height} className="project-detail-photo" sizes="100vw" loading="eager" fetchpriority="high" /></div></section>
+  <section class="section"><div class="narrow"><div class="project-facts"><div class="project-fact"><span>Region</span><strong>{project.locality}</strong></div><div class="project-fact"><span>Services</span><strong>{project.services.join(', ')}</strong></div><div class="project-fact"><span>Completed by</span><strong>Grünform Gartenbau</strong></div></div>{project.isPlaceholder && <div class="placeholder-callout"><span aria-hidden="true">◎</span><span>This is currently a designed content example. Before publication, the text and illustration will be replaced with a real Grünform project and authentic photos.</span></div>}<article class="prose"><PhotoGallery images={project.gallery} locale="en" title="Details from this project" /><p class="eyebrow">The brief</p><h2>Starting point and goal</h2><p>{project.challenge}</p><p class="eyebrow" style="margin-top:56px">The solution</p><h2>A clear outdoor space</h2><p>{project.result}</p><h2>Planning something similar?</h2><p>Every property is different. Send us a few photos, the project location and a short description, and we can discuss a sensible approach for your space.</p></article></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" title="Let us take a look at your space." /></div></section>
+</BaseLayout>

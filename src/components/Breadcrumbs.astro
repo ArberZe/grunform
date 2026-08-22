@@ -1,9 +1,11 @@
 ---
 interface Crumb { label: string; href?: string }
-interface Props { items: Crumb[] }
-const { items } = Astro.props;
+import { localeLabels, type Locale } from '@/data/i18n';
+interface Props { items: Crumb[]; locale?: Locale }
+const { items, locale = 'de' } = Astro.props;
+const labels = localeLabels[locale];
 const list = [
-  { label: 'Start', href: '/' },
+  { label: labels.home, href: locale === 'de' ? '/' : '/en/' },
   ...items,
 ];
 const jsonLd = {
@@ -18,7 +20,7 @@ const jsonLd = {
 };
 ---
 
-<nav class="breadcrumbs container" aria-label="Brotkrümelnavigation">
+<nav class="breadcrumbs container" aria-label={labels.breadcrumbs}>
   <ol>
     {list.map((item, index) => (
       <li>

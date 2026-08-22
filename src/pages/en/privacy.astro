@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { site } from '@/data/site';
+---
+<BaseLayout locale="en" alternatePath="/datenschutz/" title="Privacy Policy | Grünform" description="Privacy information for the Grünform website." noindex={true}>
+  <Breadcrumbs locale="en" items={[{ label: 'Privacy' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Your data</p><h1>Privacy policy</h1></div></section>
+  <article class="narrow legal-content">
+    {!site.legal.ready && <div class="legal-placeholder"><strong>Draft—review before publication</strong><br />The legally responsible provider and complete address are still missing. This policy must also be checked against the final hosting agreement.</div>}
+    <h2>1. Controller</h2><p>{site.legal.providerName || '[Full provider name]'}<br />{site.legal.streetAddress || '[Street and house number]'}<br />{site.postalCode} {site.city}<br />Email: {site.email}<br />Phone: {site.phoneDisplay}</p>
+    <h2>2. Website delivery</h2><p>When this website is accessed, the hosting provider processes technically necessary connection data, particularly IP address, access time, requested file, data volume, browser type and operating system. This processing supports secure and stable website delivery.</p>
+    <h2>3. Cookies and analytics</h2><p>In its intended basic operation, this website uses no non-essential cookies, advertising trackers or embedded maps. External content is opened only through links you deliberately select.</p>
+    <h2>4. Contact</h2><p>If you contact Grünform by phone, email or WhatsApp, the information you provide is processed to handle your enquiry. WhatsApp is also subject to the provider’s privacy rules; the connection is made only after you click the link.</p>
+    <h2>5. Retention and rights</h2><p>Personal data is retained only as long as needed to handle the enquiry or meet legal obligations. Subject to statutory conditions, individuals have rights including access, correction, deletion, restriction of processing and complaint to a supervisory authority.</p>
+    <p><small>This draft is not legal advice and must be reviewed before publication against the final hosting setup and actual business processes.</small></p>
+  </article>
+</BaseLayout>

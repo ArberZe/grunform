@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { projectsEn } from '@/data/projects.en';
+---
+<BaseLayout locale="en" alternatePath="/projekte/" title="Garden Projects in Aichtal & the Region | Grünform" description="Grünform project examples covering garden design, patios, paving, privacy screening and turf around Aichtal and Stuttgart.">
+  <Breadcrumbs locale="en" items={[{ label: 'Projects' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Selected work</p><h1>Ideas become outdoor spaces.</h1><p class="lead">Every property brings different requirements. These examples show how we connect function, materials and greenery in clear solutions.</p></div></section>
+  <section class="section"><div class="container"><div class="project-grid">{projectsEn.map((project, index) => <ProjectCard project={project} featured={index === 0} locale="en" />)}</div></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" title="Your project could be next." /></div></section>
+</BaseLayout>

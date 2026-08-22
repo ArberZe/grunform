@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { reviews } from '@/data/reviews';
+import { site } from '@/data/site';
+import type { Locale } from '@/data/i18n';
+
+interface Props { locale?: Locale }
+const { locale = 'de' } = Astro.props;
+---
+
+<section class="section section-reviews" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="section-header split">
+      <div>
+        <p class="eyebrow">{locale === 'de' ? 'Stimmen unserer Kunden' : 'What our customers say'}</p>
+        <h2 id="reviews-heading">{locale === 'de' ? 'Erfahrungen mit Grünform.' : 'Experiences with Grünform.'}</h2>
+      </div>
+      <p>{locale === 'de'
+        ? 'Zwei persönliche Rückmeldungen zu unserer Arbeit – direkt aus dem öffentlichen Google-Unternehmensprofil.'
+        : 'Two personal accounts of our work, taken directly from the public Google Business Profile.'}</p>
+    </div>
+
+    <div class="reviews-grid">
+      {reviews.map((review) => (
+        <article class="review-card">
+          {review.images.length > 0 && (
+            <div class:list={['review-gallery', { single: review.images.length === 1 }]}>
+              {review.images.map((image, index) => (
+                <img src={image} alt={locale === 'de' ? `Kundenfoto von ${review.reviewer}, Ansicht ${index + 1}` : `Customer photo from ${review.reviewer}, view ${index + 1}`} width="142" height="142" loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
+          <div class="review-body">
+            <span class="review-quote" aria-hidden="true">“</span>
+            <blockquote><p>{locale === 'de' ? review.textDe : review.textEn}</p></blockquote>
+            <footer>
+              <a href={review.profileUrl} target="_blank" rel="noreferrer">
+                <strong>{review.reviewer}</strong>
+                <span>{locale === 'de' ? 'Bewertung auf Google ansehen' : 'View review on Google'} <Icon name="external" size={14} /></span>
+              </a>
+            </footer>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="reviews-footer">
+      <a class="button button-outline" href={site.googleMapsUrl} target="_blank" rel="noreferrer">
+        {locale === 'de' ? 'Grünform auf Google ansehen' : 'View Grünform on Google'} <Icon name="external" size={17} />
+      </a>
+    </div>
+  </div>
+</section>

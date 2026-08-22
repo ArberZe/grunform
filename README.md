@@ -1,6 +1,6 @@
 # Grünform Garten- und Landschaftsbau
 
-Static Astro website for Grünform in Aichtal, targeting the Filder region and Stuttgart.
+Static bilingual Astro website for Grünform in Aichtal, targeting the Filder region and Stuttgart. German is the default language at the root URLs; complete English equivalents live under `/en/`.
 
 ## Local development
 
@@ -27,10 +27,15 @@ npm run test:e2e
 
 - Business settings and contact data: `src/data/site.ts`
 - Service content: `src/data/services.ts`
+- English service content: `src/data/services.en.ts`
 - Project case studies: `src/data/projects.ts`
+- English project case studies: `src/data/projects.en.ts`
+- Locale labels and German/English slug mappings: `src/data/i18n.ts`
 - Global design system: `src/styles/global.css`
 
-The three current project entries are intentional content patterns, not published customer claims. Replace their text and generated artwork with authentic project information and properly licensed photographs before launch. Set `isPlaceholder` to `false` after replacing each entry.
+The three project entries use authentic supplied Grünform photography and are marked with `isPlaceholder: false`. Uploaded source WebP files remain in `public/images/services`; descriptive, compressed AVIF/WebP delivery copies live in `public/images/work`. Review thumbnails live in `public/images/reviews`.
+
+Every translated page has a canonical URL plus reciprocal `de`, `en`, and `x-default` alternate links. When adding a service or project, add both language records and extend the corresponding slug map in `src/data/i18n.ts` so the header switcher keeps visitors on the equivalent page.
 
 ## Safe preview and launch
 
@@ -40,7 +45,7 @@ Before launch:
 
 1. Add the legal provider name, full service address, and applicable business details under `site.legal` in `src/data/site.ts`.
 2. Set `site.legal.ready` to `true` only after the Impressum and privacy text have been reviewed.
-3. Replace the project illustrations and default social image with authentic Grünform photography.
+3. Confirm permission to publish every supplied project and review photograph, and replace the default social image with an approved branded preview.
 4. Confirm `gruenform-gartenbau.de` at the registrar and configure it in Cloudflare Pages.
 5. Set `PUBLIC_SITE_STATUS=live` in the production deployment environment.
 6. Run the production build and confirm that `robots.txt` allows crawling and page metadata contains `index, follow`.

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import ProjectVisual from '@/components/ProjectVisual.astro';
+import Photo from '@/components/Photo.astro';
+import PhotoGallery from '@/components/PhotoGallery.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import { projects, type Project } from '@/data/projects';
+import { projectSlugMap } from '@/data/i18n';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -12,7 +14,7 @@ interface Props { project: Project }
 const { project } = Astro.props;
 ---
 
-<BaseLayout title={project.seoTitle} description={project.seoDescription}>
+<BaseLayout alternatePath={`/en/projects/${projectSlugMap[project.slug]}/`} title={project.seoTitle} description={project.seoDescription}>
   <Breadcrumbs items={[{ label: 'Projekte', href: '/projekte/' }, { label: project.title }]} />
   <section class="page-hero project-detail-hero">
     <div class="container page-hero-inner">
@@ -20,7 +22,7 @@ const { project } = Astro.props;
       <h1>{project.title}</h1>
       <p class="lead">{project.summary}</p>
     </div>
-    <div class="container"><ProjectVisual variant={project.coverVisual} label={project.title} /></div>
+    <div class="container"><Photo src={project.coverImage.src} alt={project.coverImage.altDe} width={project.coverImage.width} height={project.coverImage.height} className="project-detail-photo" sizes="100vw" loading="eager" fetchpriority="high" /></div>
   </section>
   <section class="section">
     <div class="narrow">
@@ -31,6 +33,7 @@ const { project } = Astro.props;
       </div>
       {project.isPlaceholder && <div class="placeholder-callout"><span aria-hidden="true">◎</span><span>Dieses Projekt dient derzeit als gestaltetes Inhaltsmuster. Vor Veröffentlichung werden Text und Illustration mit einem echten Grünform-Projekt und authentischen Fotos ersetzt.</span></div>}
       <article class="prose">
+        <PhotoGallery images={project.gallery} title="Details aus diesem Projekt" />
         <p class="eyebrow">Die Aufgabe</p>
         <h2>Ausgangslage und Ziel</h2>
         <p>{project.challenge}</p>

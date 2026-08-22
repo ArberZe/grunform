@@ -6,7 +6,7 @@ import ContactCta from '@/components/ContactCta.astro';
 import { projects } from '@/data/projects';
 ---
 
-<BaseLayout title="Gartenbau-Projekte aus Aichtal & Region | Grünform" description="Projektbeispiele von Grünform: Gartengestaltung, Terrassen, Pflasterarbeiten, Sichtschutz und Rasen im Raum Aichtal und Stuttgart.">
+<BaseLayout alternatePath="/en/projects/" title="Gartenbau-Projekte aus Aichtal & Region | Grünform" description="Projektbeispiele von Grünform: Gartengestaltung, Terrassen, Pflasterarbeiten, Sichtschutz und Rasen im Raum Aichtal und Stuttgart.">
   <Breadcrumbs items={[{ label: 'Projekte' }]} />
   <section class="page-hero">
     <div class="container page-hero-inner">
@@ -17,7 +17,6 @@ import { projects } from '@/data/projects';
   </section>
   <section class="section">
     <div class="container">
-      <div class="placeholder-callout"><span aria-hidden="true">◎</span><span>Die Projektstruktur ist vollständig vorbereitet. Die stilisierten Motive und Beispieltexte werden vor dem öffentlichen Launch mit den authentischen Grünform-Projekten ersetzt.</span></div>
       <div class="project-grid">
         {projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
       </div>

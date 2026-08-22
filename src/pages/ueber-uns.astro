@@ -3,10 +3,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
 import ContactCta from '@/components/ContactCta.astro';
+import Photo from '@/components/Photo.astro';
 import { site } from '@/data/site';
+import { media } from '@/data/media';
 ---
 
-<BaseLayout title="Über Grünform | Gartenbau aus Aichtal" description="Grünform steht für persönlichen Garten- und Landschaftsbau, saubere Ausführung und acht Jahre praktische Erfahrung im Raum Aichtal und Stuttgart.">
+<BaseLayout alternatePath="/en/about/" title="Über Grünform | Gartenbau aus Aichtal" description="Grünform steht für persönlichen Garten- und Landschaftsbau, saubere Ausführung und acht Jahre praktische Erfahrung im Raum Aichtal und Stuttgart.">
   <Breadcrumbs items={[{ label: 'Über uns' }]} />
   <section class="page-hero">
     <div class="container page-hero-inner">
@@ -18,7 +20,7 @@ import { site } from '@/data/site';
 
   <section class="section">
     <div class="container about-split">
-      <div class="about-visual"><div class="about-quote">Persönlicher Kontakt statt langer Wege.<small>Direkt von der Anfrage bis zur Übergabe</small></div></div>
+      <div class="about-visual"><Photo src={media.earthworks.src} alt={media.earthworks.altDe} width={media.earthworks.width} height={media.earthworks.height} className="about-visual-photo" sizes="(max-width: 820px) 100vw, 40vw" /><div class="about-quote">Persönlicher Kontakt statt langer Wege.<small>Direkt von der Anfrage bis zur Übergabe</small></div></div>
       <div class="about-copy">
         <p class="eyebrow">Unsere Arbeitsweise</p>
         <h2>Ein Ansprechpartner. Ein klarer Ablauf.</h2>

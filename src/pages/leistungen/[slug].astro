@@ -3,8 +3,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
 import ContactCta from '@/components/ContactCta.astro';
+import Photo from '@/components/Photo.astro';
+import PhotoGallery from '@/components/PhotoGallery.astro';
 import { services, type Service } from '@/data/services';
 import { site } from '@/data/site';
+import { serviceSlugMap } from '@/data/i18n';
+import { serviceMedia } from '@/data/media';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -12,6 +16,7 @@ export function getStaticPaths() {
 
 interface Props { service: Service }
 const { service } = Astro.props;
+const photos = serviceMedia[service.visual];
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -23,7 +28,7 @@ const serviceSchema = {
 };
 ---
 
-<BaseLayout title={service.seoTitle} description={service.seoDescription} schema={serviceSchema}>
+<BaseLayout alternatePath={`/en/services/${serviceSlugMap[service.slug]}/`} title={service.seoTitle} description={service.seoDescription} schema={serviceSchema}>
   <Breadcrumbs items={[{ label: 'Leistungen', href: '/leistungen/' }, { label: service.shortTitle }]} />
   <section class="page-hero">
     <div class="container service-hero-grid">
@@ -36,9 +41,7 @@ const serviceSchema = {
           <a class="button button-outline" href={`tel:${site.phoneE164}`}><Icon name="phone" size={19} /> Jetzt anrufen</a>
         </div>
       </div>
-      <div class="service-hero-visual" role="img" aria-label={service.imageAlt}>
-        <div class="service-hero-symbol"><Icon name={service.visual === 'care' || service.visual === 'garden' || service.visual === 'lawn' ? 'leaf' : service.visual === 'earth' ? 'pin' : 'check'} size={52} /></div>
-      </div>
+      <Photo src={photos.cover.src} alt={photos.cover.altDe} width={photos.cover.width} height={photos.cover.height} className="service-hero-photo" sizes="(max-width: 820px) 100vw, 45vw" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
@@ -51,6 +54,8 @@ const serviceSchema = {
         <div class="benefit-grid">
           {service.benefits.map((benefit) => <div class="benefit"><Icon name="check" size={24} /><strong>{benefit}</strong></div>)}
         </div>
+
+        <PhotoGallery images={photos.gallery} />
 
         <h2>So läuft Ihr Projekt ab</h2>
         <div class="detail-process">

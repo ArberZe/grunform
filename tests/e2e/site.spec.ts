@@ -14,6 +14,19 @@ const routes = [
   '/ueber-uns/',
   '/einsatzgebiet/',
   '/kontakt/',
+  '/en/',
+  '/en/services/',
+  '/en/services/garden-design/',
+  '/en/services/paving-pathways/',
+  '/en/services/patio-construction/',
+  '/en/services/fencing-privacy/',
+  '/en/services/lawns-turf/',
+  '/en/services/excavation-earthworks/',
+  '/en/services/garden-hedge-tree-care/',
+  '/en/projects/',
+  '/en/about/',
+  '/en/service-area/',
+  '/en/contact/',
 ];
 
 test('all primary pages are reachable and have essential SEO markup', async ({ page }) => {
@@ -24,6 +37,23 @@ test('all primary pages are reachable and have essential SEO markup', async ({ p
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S{40,}/);
   }
+});
+
+test('language switch preserves the equivalent page and exposes hreflang', async ({ page }) => {
+  await page.goto('/leistungen/terrassenbau/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://gruenform-gartenbau.de/en/services/patio-construction/');
+  await page.getByRole('link', { name: 'View this page in English' }).click();
+  await expect(page).toHaveURL(/\/en\/services\/patio-construction\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('link[rel="alternate"][hreflang="de"]')).toHaveAttribute('href', 'https://gruenform-gartenbau.de/leistungen/terrassenbau/');
+});
+
+test('English contact actions use the translated WhatsApp message', async ({ page }) => {
+  await page.goto('/en/contact/');
+  const whatsAppLinks = page.locator('a[href^="https://wa.me/4915560991003"]');
+  await expect(whatsAppLinks.first()).toBeVisible();
+  await expect(whatsAppLinks.first()).toHaveAttribute('href', /Hello%20Gr%C3%BCnform/);
 });
 
 test('contact actions use the confirmed business details', async ({ page }) => {

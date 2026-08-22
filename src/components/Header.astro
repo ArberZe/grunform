@@ -1,16 +1,36 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '@/data/site';
+import { localeLabels, type Locale } from '@/data/i18n';
+
+interface Props {
+  locale?: Locale;
+  alternatePath?: string;
+}
+
+const { locale = 'de', alternatePath = locale === 'de' ? '/en/' : '/' } = Astro.props;
 
 const pathname = Astro.url.pathname;
-const navItems = [
-  { href: '/', label: 'Start' },
-  { href: '/leistungen/', label: 'Leistungen' },
-  { href: '/projekte/', label: 'Projekte' },
-  { href: '/ueber-uns/', label: 'Über uns' },
-  { href: '/einsatzgebiet/', label: 'Einsatzgebiet' },
-  { href: '/kontakt/', label: 'Kontakt' },
-];
+const navItems = locale === 'de'
+  ? [
+      { href: '/', label: 'Start' },
+      { href: '/leistungen/', label: 'Leistungen' },
+      { href: '/projekte/', label: 'Projekte' },
+      { href: '/ueber-uns/', label: 'Über uns' },
+      { href: '/einsatzgebiet/', label: 'Einsatzgebiet' },
+      { href: '/kontakt/', label: 'Kontakt' },
+    ]
+  : [
+      { href: '/en/', label: 'Home' },
+      { href: '/en/services/', label: 'Services' },
+      { href: '/en/projects/', label: 'Projects' },
+      { href: '/en/about/', label: 'About' },
+      { href: '/en/service-area/', label: 'Service area' },
+      { href: '/en/contact/', label: 'Contact' },
+    ];
+const labels = localeLabels[locale];
+const homePath = locale === 'de' ? '/' : '/en/';
+const whatsappUrl = locale === 'de' ? site.whatsappUrl : site.whatsappUrlEn;
 
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
@@ -18,29 +38,35 @@ const isActive = (href: string) =>
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="Grünform Startseite">
+    <a class="brand" href={homePath} aria-label={locale === 'de' ? 'Grünform Startseite' : 'Grünform home page'}>
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <path d="M38.5 6.5C22 7 11 15.3 11 28.2c0 7.1 5.2 12.3 12.3 12.3C35.7 40.5 41 25.7 38.5 6.5Z" fill="currentColor" opacity=".18"/>
         <path d="M9 42c4.2-12.8 12.6-22.3 25.2-28.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         <path d="M19 30.5c4.4-1.1 8.2-3.2 11.2-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
       <span class="brand-name">Grünform</span>
-      <span class="brand-sub">Garten- & Landschaftsbau</span>
+      <span class="brand-sub">{locale === 'de' ? 'Garten- & Landschaftsbau' : 'Garden & landscaping'}</span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menü öffnen">
+    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label={labels.menuOpen} data-open-label={labels.menuOpen} data-close-label={labels.menuClose}>
       <span class="menu-open"><Icon name="menu" size={26} /></span>
       <span class="menu-close"><Icon name="close" size={26} /></span>
     </button>
 
-    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+    <nav id="main-nav" class="main-nav" aria-label={labels.primaryNav}>
       <ul>
         {navItems.map((item) => (
           <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="button button-small button-whatsapp nav-cta" href={site.whatsappUrl} target="_blank" rel="noreferrer">
-        <Icon name="whatsapp" size={18} /> Projekt anfragen
+      <div class="language-switcher" aria-label={labels.language}>
+        <Icon name="language" size={16} />
+        {locale === 'de'
+          ? <><span aria-current="true">DE</span><a href={alternatePath} lang="en" hreflang="en" aria-label="View this page in English">EN</a></>
+          : <><a href={alternatePath} lang="de" hreflang="de" aria-label="Diese Seite auf Deutsch anzeigen">DE</a><span aria-current="true">EN</span></>}
+      </div>
+      <a class="button button-small button-whatsapp nav-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+        <Icon name="whatsapp" size={18} /> {locale === 'de' ? 'Projekt anfragen' : 'Request a quote'}
       </a>
     </nav>
   </div>
@@ -54,7 +80,7 @@ const isActive = (href: string) =>
   const closeMenu = () => {
     header?.removeAttribute('data-open');
     button?.setAttribute('aria-expanded', 'false');
-    button?.setAttribute('aria-label', 'Menü öffnen');
+    button?.setAttribute('aria-label', button.getAttribute('data-open-label') ?? 'Open menu');
   };
 
   button?.addEventListener('click', () => {
@@ -63,7 +89,7 @@ const isActive = (href: string) =>
     else {
       header?.setAttribute('data-open', '');
       button.setAttribute('aria-expanded', 'true');
-      button.setAttribute('aria-label', 'Menü schließen');
+      button.setAttribute('aria-label', button.getAttribute('data-close-label') ?? 'Close menu');
     }
   });
 

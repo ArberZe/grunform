@@ -1,3 +1,5 @@
+import { media, type MediaAsset } from './media';
+
 export interface Project {
   slug: string;
   title: string;
@@ -6,8 +8,8 @@ export interface Project {
   summary: string;
   challenge: string;
   result: string;
-  coverVisual: 'courtyard' | 'terrace' | 'garden';
-  gallery: string[];
+  coverImage: MediaAsset;
+  gallery: MediaAsset[];
   completionDate?: string;
   isPlaceholder: boolean;
   seoTitle: string;
@@ -17,46 +19,47 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'vorgarten-mit-klarem-zugang',
-    title: 'Vorgarten mit klarem Zugang',
-    locality: 'Raum Aichtal',
-    services: ['Gartengestaltung', 'Pflasterarbeiten', 'Bepflanzung'],
-    summary: 'Eine übersichtliche Eingangssituation mit klaren Wegen, ruhigen Flächen und pflegeleichter Begrünung.',
-    challenge: 'Der Zugang sollte sicherer, aufgeräumter und leichter zu pflegen werden, ohne dass die Fläche ihren grünen Charakter verliert.',
-    result: 'Ein geradliniger Weg ordnet den Vorgarten. Saubere Kanten und gezielt gesetzte Pflanzflächen verbinden Funktion und ein freundliches Erscheinungsbild.',
-    coverVisual: 'courtyard',
-    gallery: [],
-    isPlaceholder: true,
-    seoTitle: 'Vorgartengestaltung im Raum Aichtal | Grünform Projekt',
-    seoDescription: 'Projektbeispiel für Vorgartengestaltung und Pflasterarbeiten im Raum Aichtal – klar gegliedert und pflegeleicht umgesetzt.',
+    title: 'Einfahrt und Vorgarten sauber verbunden',
+    locality: 'Regionales Kundenprojekt',
+    services: ['Pflasterarbeiten', 'Rollrasen', 'Gartengestaltung'],
+    summary: 'Eine großzügige Pflasterfläche mit klar angeschlossener Rasenfläche für einen geordneten, pflegeleichten Vorgarten.',
+    challenge: 'Pflasterfläche, Zugang und Grünbereich sollten funktional zusammenwirken und an den Grundstücksrändern sauber abschließen.',
+    result: 'Ein gleichmäßiges Pflasterbild schafft eine belastbare Zufahrt. Die neue Rasenfläche setzt einen ruhigen grünen Kontrast und verbindet die Einfahrt mit dem Vorgarten.',
+    coverImage: media.driveway,
+    gallery: [media.garagePaving, media.pavingDetail],
+    isPlaceholder: false,
+    seoTitle: 'Pflasterarbeiten & Rollrasen | Grünform Projekt',
+    seoDescription: 'Authentisches Grünform Projekt mit Pflasterarbeiten, Einfahrt und neuer Rasenfläche in der Region Aichtal und Stuttgart.',
   },
   {
     slug: 'terrasse-als-neuer-mittelpunkt',
-    title: 'Terrasse als neuer Mittelpunkt',
-    locality: 'Filderregion',
-    services: ['Terrassenbau', 'Erdarbeiten', 'Rasen'],
-    summary: 'Ein neuer Aufenthaltsbereich, der Haus, Garten und Rasenfläche selbstverständlich miteinander verbindet.',
-    challenge: 'Die bisher wenig genutzte Fläche sollte einen stabilen, großzügigen Sitzplatz erhalten und harmonisch an den Garten anschließen.',
-    result: 'Die neue Terrasse schafft eine klare Nutzungszone. Ein sauberer Übergang in die Rasenfläche lässt den Garten großzügig und ruhig wirken.',
-    coverVisual: 'terrace',
-    gallery: [],
-    isPlaceholder: true,
-    seoTitle: 'Terrassenbau in der Filderregion | Grünform Projekt',
-    seoDescription: 'Projektbeispiel für Terrassenbau, Erdarbeiten und Rasen in der Filderregion – funktional geplant und sauber verbunden.',
+    title: 'Gartenweg mit Rollrasen und Trittplatten',
+    locality: 'Regionales Kundenprojekt',
+    services: ['Rollrasen', 'Trittplatten', 'Zierkies'],
+    summary: 'Frisches Grün und ein klar geführter Weg aus großformatigen Platten und dunklem Zierkies.',
+    challenge: 'Der schmale Gartenbereich benötigte eine robuste, gut begehbare Verbindung und eine gleichmäßige Grünfläche mit sauberen Übergängen.',
+    result: 'Rollrasen, Trittplatten und Zierkies gliedern die Fläche klar. Die Materialien schaffen einen pflegeleichten Weg und ein ruhiges Gesamtbild.',
+    coverImage: media.finishedTurf,
+    gallery: [media.turfPath, media.raisedBed, media.freshTurf, media.pavingDetail],
+    isPlaceholder: false,
+    seoTitle: 'Rollrasen & Gartenweg | Grünform Projekt',
+    seoDescription: 'Authentisches Grünform Projekt mit Rollrasen, Trittplatten und Zierkies für einen klar gestalteten Gartenweg.',
   },
   {
     slug: 'garten-neu-geordnet',
-    title: 'Garten neu geordnet',
-    locality: 'Region Stuttgart',
-    services: ['Gartenbau', 'Zaunbau', 'Rollrasen'],
-    summary: 'Mehr Struktur, Privatsphäre und nutzbare Grünfläche für einen Garten, der zum Alltag seiner Bewohner passt.',
-    challenge: 'Unklare Teilflächen und fehlender Sichtschutz ließen den Garten kleiner und unruhiger wirken als nötig.',
-    result: 'Eine klare Zonierung, ein ruhiger Sichtschutz und eine zusammenhängende Rasenfläche geben dem Außenbereich neue Großzügigkeit.',
-    coverVisual: 'garden',
-    gallery: [],
-    isPlaceholder: true,
-    seoTitle: 'Gartenumgestaltung in der Region Stuttgart | Grünform',
-    seoDescription: 'Projektbeispiel für Gartenbau, Sichtschutz und Rollrasen in der Region Stuttgart – neu geordnet und alltagstauglich gestaltet.',
+    title: 'Doppelstabmattenzaun sauber gesetzt',
+    locality: 'Regionales Kundenprojekt',
+    services: ['Zaunbau', 'Doppelstabmatten', 'Gartengrenze'],
+    summary: 'Ein anthrazitfarbener Metallzaun, präzise an Grundstück, Bepflanzung und vorhandene Wege angepasst.',
+    challenge: 'Die Gartengrenze sollte dauerhaft eingefasst werden, ohne bestehende Pflanzen und die Nutzung der angrenzenden Bereiche unnötig einzuschränken.',
+    result: 'Gerade Zaunverläufe, stabile Pfosten und sorgfältig ausgeführte Ecken schaffen eine klare, robuste Grundstücksgrenze.',
+    coverImage: media.fenceGarden,
+    gallery: [media.fenceBoundary, media.fenceLine, media.fencePost, media.fencePlanting, media.fenceCorner, media.fenceWork],
+    isPlaceholder: false,
+    seoTitle: 'Doppelstabmattenzaun | Grünform Projekt',
+    seoDescription: 'Authentisches Grünform Zaunbauprojekt mit anthrazitfarbenen Doppelstabmatten und sauber gesetzten Pfosten.',
   },
 ];
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import Photo from '@/components/Photo.astro';
+import PhotoGallery from '@/components/PhotoGallery.astro';
+import { servicesEn } from '@/data/services.en';
+import type { Service } from '@/data/services';
+import { site } from '@/data/site';
+import { reverseSlugMap, serviceSlugMap } from '@/data/i18n';
+import { serviceMedia } from '@/data/media';
+
+export function getStaticPaths() { return servicesEn.map((service) => ({ params: { slug: service.slug }, props: { service } })); }
+interface Props { service: Service }
+const { service } = Astro.props;
+const photos = serviceMedia[service.visual];
+const germanSlug = reverseSlugMap(serviceSlugMap, service.slug);
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.summary, url: new URL(`/en/services/${service.slug}/`, site.domain).toString(), provider: { '@id': `${site.domain}/#organization` }, areaServed: site.serviceAreas.map((name) => ({ '@type': 'City', name })) };
+---
+<BaseLayout locale="en" alternatePath={`/leistungen/${germanSlug}/`} title={service.seoTitle} description={service.seoDescription} schema={serviceSchema}>
+  <Breadcrumbs locale="en" items={[{ label: 'Services', href: '/en/services/' }, { label: service.shortTitle }]} />
+  <section class="page-hero"><div class="container service-hero-grid"><div class="page-hero-inner"><p class="eyebrow">{service.eyebrow}</p><h1>{service.title} in Aichtal & the Stuttgart region</h1><p class="lead">{service.intro}</p><div class="page-hero-actions"><a class="button button-whatsapp" href={site.whatsappUrlEn} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={20} /> Request a quote</a><a class="button button-outline" href={`tel:${site.phoneE164}`}><Icon name="phone" size={19} /> Call now</a></div></div><Photo src={photos.cover.src} alt={photos.cover.altEn} width={photos.cover.width} height={photos.cover.height} className="service-hero-photo" sizes="(max-width: 820px) 100vw, 45vw" loading="eager" fetchpriority="high" /></div></section>
+  <section class="section"><div class="container content-grid"><article class="prose"><h2>A solution suited to your property.</h2>{service.body.map((paragraph) => <p>{paragraph}</p>)}<div class="benefit-grid">{service.benefits.map((benefit) => <div class="benefit"><Icon name="check" size={24} /><strong>{benefit}</strong></div>)}</div><PhotoGallery images={photos.gallery} locale="en" /><h2>How your project progresses</h2><div class="detail-process">{service.process.map((step, index) => <div class="detail-step"><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{step}</strong><p>{index === 0 ? 'We establish a clear shared starting point.' : index === service.process.length - 1 ? 'We review the result together and complete a clean handover.' : 'The details and next steps remain clear throughout.'}</p></div></div>)}</div><h2>Frequently asked questions</h2><div class="faq-list">{service.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></article>
+    <aside class="sidebar-card" aria-label="Request a quote"><p class="kicker">Direct contact</p><h2>Planning {service.shortTitle.toLowerCase()}?</h2><p>Send us the location and a short description. Photos help with an initial assessment.</p><a class="button button-whatsapp" href={site.whatsappUrlEn} target="_blank" rel="noreferrer"><Icon name="whatsapp" size={19} /> Open WhatsApp</a><div class="sidebar-contact"><a href={`tel:${site.phoneE164}`}><Icon name="phone" size={17} /> {site.phoneDisplay}</a><a href={`mailto:${site.email}`}><Icon name="mail" size={17} /> {site.email}</a><a href="/en/service-area/"><Icon name="pin" size={17} /> View service area</a></div></aside></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" title={`Enquire about ${service.shortTitle.toLowerCase()}.`} /></div></section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  className?: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  className,
+  sizes = '100vw',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+---
+
+<picture class={className}>
+  <source srcset={`${src}.avif`} type="image/avif" />
+  <img
+    src={`${src}.webp`}
+    {alt}
+    {width}
+    {height}
+    {sizes}
+    {loading}
+    {fetchpriority}
+    decoding="async"
+  />
+</picture>
+

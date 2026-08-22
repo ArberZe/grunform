@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { site } from '@/data/site';
+---
+<BaseLayout locale="en" alternatePath="/impressum/" title="Legal Notice | Grünform" description="Provider information for Grünform garden and landscaping services." noindex={true}>
+  <Breadcrumbs locale="en" items={[{ label: 'Legal notice' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Legal information</p><h1>Legal notice</h1></div></section>
+  <article class="narrow legal-content">
+    {!site.legal.ready && <div class="legal-placeholder"><strong>Draft—not approved for publication</strong><br />The full provider name, serviceable street address and, where applicable, legal form and register details must be added and reviewed before public launch.</div>}
+    <h2>Provider information under § 5 DDG</h2><p><strong>{site.legal.providerName || '[Full provider name]'}</strong><br />{site.legal.legalForm && <>{site.legal.legalForm}<br /></>}{site.legal.streetAddress || '[Street and house number]'}<br />{site.postalCode} {site.city}<br />Germany</p>
+    <h2>Contact</h2><p>Phone: <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    {site.legal.register && <><h2>Register entry</h2><p>{site.legal.register}</p></>}{site.legal.vatId && <><h2>VAT ID</h2><p>{site.legal.vatId}</p></>}
+    <h2>Consumer dispute resolution</h2><p>The statement required here must be completed before publication to reflect the company’s actual circumstances.</p><p><small>This placeholder is not legal advice. The final information should be professionally reviewed before publication.</small></p>
+  </article>
+</BaseLayout>
+

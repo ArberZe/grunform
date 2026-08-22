@@ -3,6 +3,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Icon from '@/components/Icon.astro';
 import { isSiteLive, site } from '@/data/site';
+import { localeLabels, type Locale } from '@/data/i18n';
 import '@/styles/global.css';
 
 interface Props {
@@ -11,10 +12,16 @@ interface Props {
   image?: string;
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  locale?: Locale;
+  alternatePath?: string;
 }
 
-const { title, description, image = '/og-default.svg', noindex = false, schema } = Astro.props;
+const { title, description, image = '/og-default.svg', noindex = false, schema, locale = 'de', alternatePath } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.domain).toString();
+const germanPath = locale === 'de' ? Astro.url.pathname : alternatePath;
+const englishPath = locale === 'en' ? Astro.url.pathname : alternatePath;
+const whatsappUrl = locale === 'de' ? site.whatsappUrl : site.whatsappUrlEn;
+const labels = localeLabels[locale];
 const shouldNoindex = noindex || !isSiteLive;
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -24,7 +31,9 @@ const organizationSchema = {
   url: site.domain,
   logo: `${site.domain}/favicon.svg`,
   image: `${site.domain}${image}`,
-  description: 'Garten- und Landschaftsbau für Aichtal, die Filderregion und Stuttgart.',
+  description: locale === 'de'
+    ? 'Garten- und Landschaftsbau für Aichtal, die Filderregion und Stuttgart.'
+    : 'Garden and landscaping services for Aichtal, the Filder region and Stuttgart.',
   telephone: site.phoneE164,
   email: site.email,
   address: {
@@ -41,7 +50,7 @@ const schemas = [organizationSchema, ...(Array.isArray(schema) ? schema : schema
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,11 +58,15 @@ const schemas = [organizationSchema, ...(Array.isArray(schema) ? schema : schema
     <meta name="description" content={description} />
     <meta name="robots" content={shouldNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
+    {germanPath && <link rel="alternate" hreflang="de" href={new URL(germanPath, site.domain).toString()} />}
+    {englishPath && <link rel="alternate" hreflang="en" href={new URL(englishPath, site.domain).toString()} />}
+    {germanPath && <link rel="alternate" hreflang="x-default" href={new URL(germanPath, site.domain).toString()} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={locale === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={locale === 'de' ? 'en_GB' : 'de_DE'} />
     <meta property="og:site_name" content="Grünform" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -64,13 +77,13 @@ const schemas = [organizationSchema, ...(Array.isArray(schema) ? schema : schema
     {schemas.map((entry) => <script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />)}
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-    <Header />
+    <a class="skip-link" href="#main-content">{labels.skip}</a>
+    <Header locale={locale} alternatePath={alternatePath} />
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
-    <a class="mobile-whatsapp" href={site.whatsappUrl} target="_blank" rel="noreferrer" aria-label="Projekt per WhatsApp anfragen">
+    <Footer locale={locale} />
+    <a class="mobile-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={locale === 'de' ? 'Projekt per WhatsApp anfragen' : 'Enquire about a project on WhatsApp'}>
       <Icon name="whatsapp" size={21} /> <span>WhatsApp</span>
     </a>
   </body>

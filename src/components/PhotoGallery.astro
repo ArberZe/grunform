@@ -1,0 +1,33 @@
+---
+import Photo from './Photo.astro';
+import type { MediaAsset } from '@/data/media';
+import type { Locale } from '@/data/i18n';
+
+interface Props {
+  images: MediaAsset[];
+  locale?: Locale;
+  title?: string;
+}
+const { images, locale = 'de', title = locale === 'de' ? 'Einblicke in unsere Arbeit' : 'A closer look at our work' } = Astro.props;
+---
+
+{images.length > 0 && (
+  <section class="work-gallery" aria-labelledby="work-gallery-heading">
+    <div class="work-gallery-heading">
+      <p class="eyebrow">{locale === 'de' ? 'Authentische Projektfotos' : 'Authentic project photos'}</p>
+      <h2 id="work-gallery-heading">{title}</h2>
+    </div>
+    <div class:list={['work-gallery-grid', { two: images.length === 2 }]}>
+      {images.map((item, index) => (
+        <Photo
+          src={item.src}
+          alt={locale === 'de' ? item.altDe : item.altEn}
+          width={item.width}
+          height={item.height}
+          className={index === 0 ? 'work-photo featured' : 'work-photo'}
+          sizes="(max-width: 820px) 100vw, 33vw"
+        />
+      ))}
+    </div>
+  </section>
+)}

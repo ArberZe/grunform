@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { site } from '@/data/site';
+const positions = [['Aichtal','43%','62%',true],['Filderstadt','39%','38%',false],['Leinfelden-\nEchterdingen','20%','30%',false],['Ostfildern','56%','30%',false],['Neuhausen','66%','43%',false],['Esslingen','78%','28%',false],['Waldenbuch','22%','69%',false],['Stuttgart','36%','14%',false]] as const;
+---
+<BaseLayout locale="en" alternatePath="/einsatzgebiet/" title="Service Area from Aichtal to Stuttgart | Grünform" description="Grünform takes on garden projects in Aichtal, Filderstadt, Leinfelden-Echterdingen, Ostfildern, Esslingen and Stuttgart.">
+  <Breadcrumbs locale="en" items={[{ label: 'Service area' }]} />
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Working locally for you</p><h1>Landscaping from Aichtal to Stuttgart.</h1><p class="lead">As a regional garden service, we come directly to your property. Our core area covers Aichtal, the Filder region and southern Stuttgart.</p></div></section>
+  <section class="section"><div class="container about-split"><div class="area-map" role="img" aria-label="Diagram of the Grünform service area from Aichtal to Stuttgart">{positions.map(([name,left,top,primary]) => <span class:list={['map-pin',{ primary }]} style={`left:${left};top:${top}`}>{name.split('\n').map((line) => <>{line}<br /></>)}</span>)}</div><div class="about-copy"><p class="eyebrow">Our core area</p><h2>Short distances. Direct coordination.</h2><p>We focus on a realistic service area so site visits, construction and follow-up questions can be organised reliably.</p><ul class="check-list">{site.serviceAreas.map((area) => <li><span class="check-icon"><Icon name="pin" size={14} /></span>{area}</li>)}</ul><p>Is your location just outside this area? Send us a quick WhatsApp message and we will check whether the project fits our schedule.</p></div></div></section>
+  <section class="section section-cream"><div class="narrow prose"><p class="eyebrow">Based in Aichtal</p><h2>On site for gardens and outdoor spaces.</h2><p>From Aichtal, we can reach Filderstadt, Waldenbuch, the other Filder communities and the Stuttgart area efficiently. This regional focus supports personal site visits and practical consultation at your property.</p><p>Our services range from garden construction and earthworks through paving, patios, fencing and lawns to the care of existing green spaces.</p></div></section>
+  <section class="section-tight"><div class="container"><ContactCta locale="en" title="Is your location included? Send us a quick enquiry." /></div></section>
+</BaseLayout>
+
